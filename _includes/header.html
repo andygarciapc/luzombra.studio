@@ -1,0 +1,30 @@
+{%- assign nav = "Home|/,Games|/games.html,Devlog|/devlog/,About|/about.html,Contact|/contact.html" | split: "," -%}
+<header class="site-header">
+  <a class="logo" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
+    <img src="{{ '/assets/images/company/luzombra_logo-256.png' | relative_url }}" alt="" width="40" height="40" />
+    <span class="logo-text">{{ site.title }}</span>
+  </a>
+
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav class="main-nav" id="main-nav" aria-label="Main">
+    <ul>
+      {%- for item in nav -%}
+        {%- assign parts = item | split: "|" -%}
+        {%- assign label = parts[0] -%}
+        {%- assign href = parts[1] -%}
+        {%- assign active = false -%}
+        {%- if href == "/" -%}
+          {%- if page.url == "/" or page.url == "/index.html" -%}{%- assign active = true -%}{%- endif -%}
+        {%- elsif href == "/devlog/" -%}
+          {%- if page.url contains "/devlog/" -%}{%- assign active = true -%}{%- endif -%}
+        {%- elsif page.url == href -%}
+          {%- assign active = true -%}
+        {%- endif %}
+      <li><a href="{{ href | relative_url }}"{% if active %} class="active" aria-current="page"{% endif %}>{{ label }}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</header>

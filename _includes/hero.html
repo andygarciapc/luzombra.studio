@@ -1,0 +1,25 @@
+{%- comment -%}
+  Full-screen hero with a decorative looping background video.
+  Params: video (path), title, subtitle, button_text, button_url, size ("short" for a shorter hero)
+  The video is purely decorative: no picture-in-picture, no casting, not focusable,
+  and pointer-events are disabled in CSS so browsers don't offer pop-out controls.
+{%- endcomment -%}
+<section class="hero{% if include.size == 'short' %} hero--short{% endif %}">
+  {%- if include.video %}
+  <video class="hero-video" autoplay muted loop playsinline preload="auto"
+         disablepictureinpicture disableremoteplayback
+         aria-hidden="true" tabindex="-1">
+    <source src="{{ include.video | relative_url }}" type="video/mp4" />
+  </video>
+  {%- endif %}
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>{{ include.title }}</h1>
+    {%- if include.subtitle %}
+    <p>{{ include.subtitle }}</p>
+    {%- endif %}
+    {%- if include.button_text %}
+    <a href="{{ include.button_url | relative_url }}" class="btn btn-primary">{{ include.button_text }}</a>
+    {%- endif %}
+  </div>
+</section>

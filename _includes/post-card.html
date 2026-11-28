@@ -1,0 +1,16 @@
+{%- assign p = include.post -%}
+{%- assign cover = p.image | default: site.game.poster -%}
+<article class="post-card reveal" data-tags="{{ p.tags | join: ' ' }}">
+  <a class="post-card-image{% if cover == site.game.poster %} post-card-image--fallback{% endif %}" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ cover | relative_url }}" alt="" loading="lazy" />
+  </a>
+  <div class="post-card-body">
+    <p class="post-meta">
+      <time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: "%B %-d, %Y" }}</time>
+      {%- for tag in p.tags %} <span class="tag">{{ tag }}</span>{% endfor %}
+    </p>
+    <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    <p>{{ p.description | default: p.excerpt | strip_html | strip_newlines | truncatewords: 30 }}</p>
+    <a href="{{ p.url | relative_url }}" class="read-more">Read more <span aria-hidden="true">&rarr;</span></a>
+  </div>
+</article>

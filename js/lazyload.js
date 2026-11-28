@@ -5,7 +5,6 @@
    ======================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("🌓 LazyLoad initialized");
 
   const lazyElements = document.querySelectorAll("[data-src], [data-bg], video[data-poster]");
 

@@ -1,168 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Discover the atmospheric, story-driven games of Luzombra Studio." />
-  <title>Games | Luzombra Studio</title>
+---
+layout: default
+title: Games
+description: Discover the atmospheric, story-driven games of Luzombra Studio.
+body_class: page-games
+---
+{% include hero.html video="/assets/videos/games-bg.mp4" title="Our Worlds. Your Choices." subtitle="We hope to make our games something we would want to play ourselves." %}
 
-  <!-- SEO / OG -->
-  <meta property="og:title" content="Luzombra Studio – Games" />
-  <meta property="og:description" content="Explore our cinematic, narrative-driven indie titles." />
-  <meta property="og:image" content="assets/images/social-preview.jpg" />
-  <meta property="og:type" content="website" />
+<section class="games-list section">
+  <div class="container">
+    <h2>Featured Titles</h2>
 
-  <!-- Fonts & Styles -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Lato&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
-</head>
-
-<body>
-  <!-- Header -->
-  <header class="site-header">
-    <div class="logo">
-      <img src="assets/images/company/luzombra_logo.png" alt="Luzombra Studio Logo" />
-      <h1>Luzombra Studio</h1>
-    </div>
-    <nav class="main-nav">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="games.html" class="active">Games</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="news.html">News</a></li>
-        <li><a href="careers.html">Careers</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
-
-  <!-- Hero Section -->
-  <section class="hero games-hero">
-    <video autoplay muted loop playsinline class="hero-video" data-poster="assets/videos/games-bg.jpg">
-      <source src="assets/videos/games-bg.mp4" type="video/mp4" />
-    </video>
-    <div class="hero-overlay"></div>
-    <div class="hero-content">
-      <h2>Our Worlds. Your Choices.</h2>
-      <p>We hope to make our games something we would want to play ourselves.</p>
-    </div>
-  </section>
-
-  <!-- Games Showcase -->
-  <section class="games-list section">
-    <div class="container">
-      <h2 class="fade-in">Featured Titles</h2>
-
-      <!-- Game 1 -->
-      <div class="game-item reveal">
-        <div class="game-image parallax" data-speed="0.25">
-          <img data-src="assets/images/game-art/eclipse-poster.jpg" alt="EverRealm Poster" class="fade-in" />
-        </div>
-        <div class="game-details">
-          <h3>EverRealm</h3>
-          <p>
-            Traverse a procedurally generated world and be who you want when you want. 
-            An open adventure exploring unforseen lands.
-          </p>
-          <div class="game-trailer">
-            <iframe width="560" height="315"
-              src="https://www.youtube.com/embed/SAMPLE_TRAILER_ID"
-              title="Echoes of the Eclipse Trailer"
-              frameborder="0"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <div class="store-links">
-            <a href="#" class="store-btn steam">Steam</a>
-          </div>
+    <div class="game-item reveal">
+      <div class="game-image">
+        {% include poster-link.html %}
+      </div>
+      <div class="game-details">
+        <h3>{% include game-name.html %}</h3>
+        <p>{{ site.game.tagline }}</p>
+        <div class="store-links">
+          <a href="{{ site.game.url }}" class="btn btn-primary" target="_blank" rel="noopener">Visit the official site</a>
+          <a href="{{ '/devlog/' | relative_url }}" class="btn btn-secondary">Read the devlog</a>
+          {%- if site.game.steam_url != "" %}
+          <a href="{{ site.game.steam_url }}" class="store-btn" target="_blank" rel="noopener">Steam</a>
+          {%- endif %}
         </div>
       </div>
-
-      <!-- Game 2 -->
-      <!-- <div class="game-item reveal">
-        <div class="game-image parallax" data-speed="0.2">
-          <img data-src="assets/images/game-art/umbra-poster.jpg" alt="Project Umbra Poster" class="fade-in" />
-        </div>
-        <div class="game-details">
-          <h3>Project Umbra</h3>
-          <p>
-            A surreal stealth-action experience set in a decaying city where shadows have sentience. 
-            Embrace or escape the darkness — the choice is yours.
-          </p>
-          <div class="game-trailer">
-            <iframe width="560" height="315"
-              src="https://www.youtube.com/embed/SAMPLE_TRAILER_ID2"
-              title="Project Umbra Trailer"
-              frameborder="0"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <div class="store-links">
-            <a href="#" class="store-btn steam">Steam</a>
-            <a href="#" class="store-btn xbox">Xbox</a>
-          </div>
-        </div>
-      </div> -->
-
-      <!-- Game 3 -->
-      <!-- <div class="game-item reveal">
-        <div class="game-image parallax" data-speed="0.3">
-          <img data-src="assets/images/game-art/lumina-poster.jpg" alt="Lumina Veil Poster" class="fade-in" />
-        </div>
-        <div class="game-details">
-          <h3>Lumina Veil</h3>
-          <p>
-            A haunting exploration of a world consumed by endless twilight. 
-            Illuminate the forgotten corners of existence — before the light fades completely.
-          </p>
-          <div class="game-trailer">
-            <iframe width="560" height="315"
-              src="https://www.youtube.com/embed/SAMPLE_TRAILER_ID3"
-              title="Lumina Veil Trailer"
-              frameborder="0"
-              allowfullscreen>
-            </iframe>
-          </div>
-          <div class="store-links">
-            <a href="#" class="store-btn steam">Steam</a>
-            <a href="#" class="store-btn epic">Epic Games</a>
-          </div>
-        </div>
-      </div> -->
-
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- CTA -->
-  <section class="cta section dark-bg">
-    <div class="container">
-      <h2>Stay Updated</h2>
-      <p>Follow our development journey and get exclusive updates on upcoming titles.</p>
-      <form id="newsletter-form">
-        <input type="email" name="email" placeholder="Your email address" required />
-        <button type="submit" class="btn btn-secondary">Subscribe</button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="site-footer">
-    <div class="footer-content">
-      <div class="social-links">
-        <a href="https://twitter.com" aria-label="Twitter">Twitter</a>
-        <a href="https://instagram.com" aria-label="Instagram">Instagram</a>
-        <a href="https://youtube.com" aria-label="YouTube">YouTube</a>
-        <a href="https://discord.gg" aria-label="Discord">Discord</a>
-      </div>
-      <p>© 2025 Luzombra Studio. All Rights Reserved.</p>
-    </div>
-  </footer>
-
-  <!-- Scripts -->
-  <script src="js/lazyload.js"></script>
-  <script src="js/newsletter.js"></script>
-  <script src="js/main.js"></script>
-</body>
-</html>
+{% include follow.html class="dark-bg" title="Stay Updated" %}

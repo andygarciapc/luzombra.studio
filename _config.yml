@@ -1,0 +1,91 @@
+# =======================================
+#  Luzombra Studio — site configuration
+#  GitHub Pages builds this site with Jekyll automatically.
+#  Changes here need a restart of `jekyll serve` when previewing locally.
+# =======================================
+
+title: Luzombra Studio
+tagline: We bring light to darkness
+description: >-
+  Luzombra Studio is an independent game studio building atmospheric worlds
+  where light meets shadow.
+url: "https://www.luzombra.studio"
+baseurl: ""
+lang: en_US
+
+# Default image used when a page is shared (Discord, Twitter/X, etc.)
+logo: /assets/images/company/luzombra_logo-256.png
+
+# ---------- Current game ----------
+# The single place the game's name lives. Rename it here and every page,
+# badge, alt text and devlog that uses {{ site.game.name }} updates.
+# (The poster artwork has the title painted in; swap `poster` too on a rename.)
+game:
+  name: "EverRealm"
+  working_title: true        # shows a "Working title" badge next to the name
+  url: "https://everrealm.net"
+  url_label: "everrealm.net"
+  tagline: >-
+    Traverse a procedurally generated world and be who you want, when you want.
+    An open adventure exploring unforeseen lands.
+  poster: /assets/images/game-art/everrealm-poster.jpg
+  steam_url: ""              # store button appears only when this is set
+
+# ---------- Social links ----------
+# Only entries listed here are shown (footer, contact page, devlog posts).
+# Uncomment and fill in the ones you use.
+social: []
+#  - name: Discord
+#    url: https://discord.gg/your-invite
+#  - name: YouTube
+#    url: https://www.youtube.com/@your-channel
+#  - name: Bluesky
+#    url: https://bsky.app/profile/your-handle
+#  - name: X / Twitter
+#    url: https://x.com/your-handle
+
+contact_email: hello@luzombra.studio
+
+# ---------- Devlog ----------
+feed:
+  path: /devlog/feed.xml
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /assets/images/game-art/everrealm-poster.jpg   # default link-preview image
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      # A post's web address comes from its filename: _posts/2026-12-15-world-gen.md -> /devlog/world-gen/
+      # Don't rename a post file after publishing, or shared links will break.
+      permalink: /devlog/:slug/
+
+# No GitHub Pages theme: the site has its own layouts and CSS
+theme: null
+
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+  - jekyll-seo-tag
+  - jekyll-redirect-from
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+exclude:
+  - raw_text/
+  - README.md
+  - LICENSE
+  - "*.code-workspace"
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
+  - assets/images/team/founder-old.jpg
+  - assets/images/game-art/eclipse-poster.jpg

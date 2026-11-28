@@ -1,0 +1,5 @@
+{%- comment -%} The game poster, linking to the game's official site. Param: class (extra class) {%- endcomment -%}
+<a class="poster-link {{ include.class }}" href="{{ site.game.url }}" target="_blank" rel="noopener">
+  <img src="{{ site.game.poster | relative_url }}" alt="{{ site.game.name }} poster" width="800" height="1200" loading="lazy" />
+  <span class="poster-caption">Visit {{ site.game.url_label }} <span aria-hidden="true">&#8599;</span></span>
+</a>

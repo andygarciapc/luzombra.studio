@@ -1,0 +1,13 @@
+{%- comment -%} "Follow the devlog" call to action. Params: title, text, class {%- endcomment -%}
+<section class="cta section {{ include.class }}">
+  <div class="container">
+    <h2>{{ include.title | default: "Follow the Devlog" }}</h2>
+    <p>{{ include.text | default: "New posts on how the game is coming along: progress, problems, and what's next." }}</p>
+    <div class="follow-links">
+      <a class="btn btn-primary" href="{{ '/devlog/' | relative_url }}">Read the devlog</a>
+      {%- for s in site.social %}
+      <a class="btn btn-secondary" href="{{ s.url }}" target="_blank" rel="noopener">{{ s.name }}</a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

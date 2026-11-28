@@ -1,112 +1,87 @@
 /* =======================================
    Luzombra Studio - Main JavaScript
-   Purpose: Core interactivity & motion
-   Author: Luzombra Studio Dev Team
+   Header state, mobile nav, scroll reveal,
+   decorative video handling, devlog helpers
    ======================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
-  console.log("✨ Luzombra Studio site initialized.");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- Sticky Header Transparency ---------- */
+  /* ---------- Header background on scroll ---------- */
   const header = document.querySelector(".site-header");
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 60) {
-      header.classList.add("scrolled");
-    } else {
-      header.classList.remove("scrolled");
-    }
-  });
+  const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 60);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-  /* ---------- Smooth Scroll for Anchor Links ---------- */
-  const smoothLinks = document.querySelectorAll('a[href^="#"]');
-  for (let link of smoothLinks) {
-    link.addEventListener("click", (e) => {
-      const targetId = link.getAttribute("href");
-      if (targetId.length > 1) {
-        e.preventDefault();
-        const target = document.querySelector(targetId);
-        if (target) {
-          target.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
-        }
-      }
-    });
+  /* ---------- Mobile navigation ---------- */
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.getElementById("main-nav");
+  if (toggle && nav) {
+    const setOpen = (open) => {
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      document.body.classList.toggle("nav-open", open);
+    };
+    toggle.addEventListener("click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setOpen(false); });
   }
 
-  /* ---------- Scroll Reveal Animation ---------- */
-const reveals = document.querySelectorAll(".reveal");
-
-function revealOnScroll() {
-  for (let el of reveals) {
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.85) {
-      el.classList.add("active");
-    }
-    // Do NOT remove the class when scrolling back up
-  }
-}
-
-window.addEventListener("scroll", revealOnScroll);
-revealOnScroll();
-
-
-
-  /* ---------- Parallax Motion (Hero & Elements) ---------- */
-  const parallaxElements = document.querySelectorAll(".parallax");
-  window.addEventListener("scroll", () => {
-    const scrollTop = window.scrollY;
-    parallaxElements.forEach((el) => {
-      const speed = el.dataset.speed ? parseFloat(el.dataset.speed) : 0.3;
-      el.style.transform = `translateY(${scrollTop * speed}px)`;
-    });
-  });
-
-  /* ---------- Lazy Load Placeholder (handled by lazyload.js) ---------- */
-  // This just ensures that elements tagged for lazyload fade in smoothly
-  const lazyItems = document.querySelectorAll("[data-lazy]");
-  const observer = new IntersectionObserver(
-    (entries, observer) => {
+  /* ---------- Scroll reveal ---------- */
+  const reveals = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    const revealObserver = new IntersectionObserver((entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          const el = entry.target;
-          const src = el.dataset.src;
-          if (src) el.src = src;
-          el.classList.add("fade-in");
-          observer.unobserve(el);
+          entry.target.classList.add("active");
+          obs.unobserve(entry.target);
         }
       });
-    },
-    { threshold: 0.2 }
-  );
-  lazyItems.forEach((el) => observer.observe(el));
+    }, { rootMargin: "0px 0px -10% 0px" });
+    reveals.forEach((el) => revealObserver.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add("active"));
+  }
 
-  /* ---------- Newsletter Form Handling ---------- */
-  const form = document.getElementById("newsletter-form");
-  if (form) {
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = form.querySelector("input[name='email']").value.trim();
-
-      if (!email || !validateEmail(email)) {
-        alert("Please enter a valid email address.");
-        return;
-      }
-
-      // Placeholder for integration with Mailchimp / ConvertKit
-      console.log(`📧 Newsletter signup: ${email}`);
-      form.reset();
-      form.classList.add("submitted");
-      alert("Thank you for subscribing to Luzombra Studio updates!");
+  /* ---------- Decorative background videos ---------- */
+  // These are ambience only: block picture-in-picture / pop-out and honour reduced motion.
+  document.querySelectorAll(".hero-video").forEach((video) => {
+    video.disablePictureInPicture = true;
+    video.addEventListener("contextmenu", (e) => e.preventDefault());
+    video.addEventListener("enterpictureinpicture", () => {
+      if (document.pictureInPictureElement === video) document.exitPictureInPicture().catch(() => {});
     });
-  }
+    if (reduceMotion) {
+      video.removeAttribute("autoplay");
+      video.pause();
+    }
+  });
 
-  function validateEmail(email) {
-    const regex = /^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$/;
-    return regex.test(email);
+  /* ---------- Devlog tag filter ---------- */
+  const chips = document.querySelectorAll(".tag-chip");
+  const cards = document.querySelectorAll("#post-grid .post-card");
+  const emptyMsg = document.querySelector(".empty-filter");
+  if (chips.length && cards.length) {
+    const applyFilter = (tag) => {
+      let shown = 0;
+      cards.forEach((card) => {
+        const tags = (card.dataset.tags || "").split(" ");
+        const match = !tag || tags.includes(tag);
+        card.hidden = !match;
+        if (match) { shown++; card.classList.add("active"); }
+      });
+      chips.forEach((c) => {
+        const on = c.dataset.tag === tag;
+        c.classList.toggle("is-active", on);
+        c.setAttribute("aria-pressed", String(on));
+      });
+      if (emptyMsg) emptyMsg.hidden = shown > 0;
+      const url = new URL(window.location);
+      tag ? url.searchParams.set("tag", tag) : url.searchParams.delete("tag");
+      history.replaceState(null, "", url);
+    };
+    chips.forEach((c) => c.addEventListener("click", () => applyFilter(c.dataset.tag)));
+    const initial = new URLSearchParams(window.location.search).get("tag");
+    if (initial) applyFilter(initial);
   }
-
-  /* ---------- Soft Page Fade-In ---------- */
-  document.body.style.opacity = "1";
 });
