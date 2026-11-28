@@ -11,10 +11,28 @@
   --color-text-light: #F4F4F4;
   --color-text-body: #CFCFCF;
   --color-text-muted: #9A9A9A;
-  --color-accent-gold: #F2C744;
+  /* Accent: the one colour used for clickable things. Change the lines below together.
+     --color-accent        fills: buttons, active tag chips
+     --color-accent-hover  button hover fill
+     --color-on-accent     text sitting ON a filled button (white for dark accents, near-black for light ones)
+     --color-accent-text   accent used AS text on the dark background: links, current menu item, hovers.
+                           Must stay light enough to read on black, so dark accents need a lighter tint here.
+     --color-accent-rgb    R, G, B of a visible shade, used for glows
+
+     Presets (accent / hover / on-accent / text / rgb):
+       Kings purple, darker   #4C266E  #5A2D81  #FFFFFF  #B58CD9  181, 140, 217
+       Amber / lantern gold   #E8B04B  #F2C26A  #0C0C0C  #E8B04B  232, 176, 75
+       Bright yellow (old)    #F2C744  #F7D774  #0C0C0C  #F2C744  242, 199, 68
+       Ember orange           #E07A3F  #EB935E  #0C0C0C  #E07A3F  224, 122, 63
+       Teal                   #56C9C1  #7AD8D1  #0C0C0C  #56C9C1  86, 201, 193
+       Moonlight blue         #8FB8F0  #AECBF5  #0C0C0C  #8FB8F0  143, 184, 240 */
+  --color-accent: #4C266E;
+  --color-accent-hover: #5A2D81;
+  --color-on-accent: #FFFFFF;
+  --color-accent-text: #B58CD9;
+  --color-accent-rgb: 181, 140, 217;
   --color-accent-silver: #CFCFCF;
   --color-highlight-red: #D94B2B;
-  --color-highlight-teal: #56C9C1;
   --color-border: rgba(255, 255, 255, 0.08);
 
   --font-heading: 'Poppins', sans-serif;
@@ -50,11 +68,11 @@ body {
 }
 
 a {
-  color: var(--color-accent-gold);
+  color: var(--color-accent-text);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent-gold);
+  outline: 2px solid var(--color-accent-text);
   outline-offset: 3px;
 }
 
@@ -64,8 +82,8 @@ a {
   top: -100px;
   z-index: 2000;
   padding: 0.6rem 1rem;
-  background: var(--color-accent-gold);
-  color: var(--color-bg-dark);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
   font-weight: 700;
   border-radius: 4px;
 }
@@ -159,7 +177,7 @@ p {
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 1.4rem;
-  color: var(--color-accent-gold);
+  color: var(--color-text-light);
   text-transform: uppercase;
   letter-spacing: 2px;
 }
@@ -179,7 +197,7 @@ p {
 
 .main-nav a:hover,
 .main-nav a.active {
-  color: var(--color-accent-gold);
+  color: var(--color-accent-text);
 }
 
 .nav-toggle {
@@ -247,9 +265,9 @@ p {
 
 .hero-content h1 {
   font-size: 2.5rem;
-  color: var(--color-accent-gold);
+  color: var(--color-text-light);
   margin-bottom: 1rem;
-  text-shadow: 0 0 20px rgba(242, 199, 68, 0.3);
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
 }
 
 .hero-content p {
@@ -272,15 +290,15 @@ p {
 }
 
 .btn-primary {
-  background-color: var(--color-accent-gold);
-  border: 1px solid var(--color-accent-gold);
-  color: var(--color-bg-dark);
+  background-color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .btn-primary:hover {
-  background-color: var(--color-highlight-teal);
-  border-color: var(--color-highlight-teal);
-  color: var(--color-bg-dark);
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-on-accent);
 }
 
 .btn-secondary {
@@ -290,9 +308,9 @@ p {
 }
 
 .btn-secondary:hover {
-  background-color: var(--color-accent-gold);
-  border-color: var(--color-accent-gold);
-  color: var(--color-bg-dark);
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 .store-links,
@@ -318,8 +336,8 @@ p {
 }
 
 .store-btn:hover {
-  background-color: var(--color-accent-gold);
-  color: var(--color-bg-dark);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
 /* ---------- Badges & Tags ---------- */
@@ -333,8 +351,8 @@ p {
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
-  color: var(--color-accent-gold);
-  border: 1px solid rgba(242, 199, 68, 0.5);
+  color: var(--color-accent-silver);
+  border: 1px solid rgba(207, 207, 207, 0.4);
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -350,8 +368,8 @@ p {
 }
 
 a.tag:hover {
-  color: var(--color-bg-dark);
-  background: var(--color-accent-gold);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
 }
 
 /* ---------- Poster (links to the game's site) ---------- */
@@ -379,7 +397,7 @@ a.tag:hover {
 .poster-link:hover,
 .poster-link:focus-visible {
   transform: translateY(-6px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7), 0 0 24px rgba(242, 199, 68, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.7), 0 0 24px rgba(var(--color-accent-rgb), 0.3);
 }
 
 .poster-caption {
@@ -422,7 +440,7 @@ a.tag:hover {
 }
 
 .featured-game .game-info h3 {
-  color: var(--color-accent-gold);
+  color: var(--color-text-light);
   font-size: 1.8rem;
 }
 
@@ -436,7 +454,7 @@ a.tag:hover {
 }
 
 .game-details h3 {
-  color: var(--color-accent-gold);
+  color: var(--color-text-light);
   font-size: 2rem;
 }
 
@@ -469,7 +487,7 @@ a.tag:hover {
 
 .post-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 0 20px rgba(242, 199, 68, 0.2);
+  box-shadow: 0 0 20px rgba(var(--color-accent-rgb), 0.2);
 }
 
 .post-card[hidden] {
@@ -506,8 +524,12 @@ a.tag:hover {
 }
 
 .post-card-body h3 a {
-  color: var(--color-accent-gold);
+  color: var(--color-text-light);
   text-decoration: none;
+}
+
+.post-card-body h3 a:hover {
+  color: var(--color-accent-text);
 }
 
 .post-card-body p:not(.post-meta) {
@@ -537,7 +559,7 @@ a.tag:hover {
 }
 
 .read-more:hover {
-  color: var(--color-accent-gold);
+  color: var(--color-accent-text);
 }
 
 .tag-filter {
@@ -561,9 +583,9 @@ a.tag:hover {
 
 .tag-chip:hover,
 .tag-chip.is-active {
-  color: var(--color-bg-dark);
-  background: var(--color-accent-gold);
-  border-color: var(--color-accent-gold);
+  color: var(--color-on-accent);
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .empty-state,
@@ -573,7 +595,7 @@ a.tag:hover {
 }
 
 .empty-state h2 {
-  color: var(--color-accent-gold);
+  color: var(--color-text-light);
 }
 
 /* ---------- Devlog post ---------- */
@@ -591,12 +613,12 @@ a.tag:hover {
 }
 
 .back-link:hover {
-  color: var(--color-accent-gold);
+  color: var(--color-accent-text);
 }
 
 .post-header h1 {
   font-size: 2.6rem;
-  color: var(--color-accent-gold);
+  color: var(--color-text-light);
   margin-bottom: 0.75rem;
 }
 
@@ -650,7 +672,7 @@ a.tag:hover {
 }
 
 .post-nav a:hover {
-  border-color: var(--color-accent-gold);
+  border-color: var(--color-accent-text);
 }
 
 .post-nav-next {
@@ -704,7 +726,7 @@ a.tag:hover {
 }
 
 .prose a {
-  color: var(--color-accent-gold);
+  color: var(--color-accent-text);
   text-underline-offset: 3px;
 }
 
@@ -722,13 +744,13 @@ a.tag:hover {
 }
 
 .prose li::marker {
-  color: var(--color-accent-gold);
+  color: var(--color-text-muted);
 }
 
 .prose blockquote {
   padding: 0.5em 1.25em;
-  border-left: 3px solid var(--color-accent-gold);
-  background: rgba(242, 199, 68, 0.05);
+  border-left: 3px solid var(--color-accent-silver);
+  background: rgba(255, 255, 255, 0.04);
   font-style: italic;
   color: var(--color-text-light);
 }
@@ -825,7 +847,7 @@ a.tag:hover {
 }
 
 .cta h2 {
-  color: var(--color-accent-gold);
+  color: var(--color-text-light);
   margin-bottom: 1rem;
 }
 
@@ -866,7 +888,7 @@ a.tag:hover {
 
 .social-links a:hover,
 .footer-links a:hover {
-  color: var(--color-accent-gold);
+  color: var(--color-accent-text);
 }
 
 .copyright {
@@ -893,11 +915,6 @@ a.tag:hover {
   transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
-.team-member:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 0 20px rgba(242, 199, 68, 0.2);
-}
-
 .team-member img {
   display: block;
   margin: 0 auto 1rem;
@@ -908,7 +925,7 @@ a.tag:hover {
 }
 
 .team-member h3 {
-  color: var(--color-accent-gold);
+  color: var(--color-text-light);
   margin-bottom: 0.3rem;
 }
 
@@ -926,7 +943,7 @@ a.tag:hover {
 }
 
 .job h3 {
-  color: var(--color-accent-gold);
+  color: var(--color-text-light);
   margin-bottom: 0.6rem;
 }
 
@@ -949,13 +966,8 @@ a.tag:hover {
   transition: transform 0.4s ease, box-shadow 0.4s ease;
 }
 
-.contact-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 0 20px rgba(242, 199, 68, 0.25);
-}
-
 .contact-card h3 {
-  color: var(--color-accent-gold);
+  color: var(--color-text-light);
 }
 
 .contact-card .btn,
@@ -977,6 +989,6 @@ a.tag:hover {
 }
 
 .not-found h1 {
-  color: var(--color-accent-gold);
+  color: var(--color-text-light);
   margin-bottom: 1rem;
 }
