@@ -13,7 +13,7 @@ url: "https://www.luzombra.studio"
 baseurl: ""
 lang: en_US
 
-# Default image used when a page is shared (Discord, Twitter/X, etc.)
+# Studio logo (used in search-engine data)
 logo: /assets/images/company/luzombra_logo-256.png
 
 # ---------- Current game ----------
@@ -51,15 +51,17 @@ feed:
   path: /devlog/feed.xml
 
 defaults:
+  # Link-preview image (Discord, X, etc.) for the studio's pages
   - scope:
       path: ""
     values:
-      image: /assets/images/game-art/everrealm-poster.jpg   # default link-preview image
+      image: /assets/images/company/social-preview.png
   - scope:
       path: ""
       type: posts
     values:
       layout: post
+      image: /assets/images/game-art/everrealm-poster.jpg   # devlog preview image unless a post sets its own
       # A post's web address comes from its filename: _posts/2026-12-15-world-gen.md -> /devlog/world-gen/
       # Don't rename a post file after publishing, or shared links will break.
       permalink: /devlog/:slug/
